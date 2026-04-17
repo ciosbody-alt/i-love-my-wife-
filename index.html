@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نحبك نادية ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #1a001a, #000);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+}
+
+/* 💖 صندوق النص */
+.box {
+    padding: 30px 50px;
+    border: 3px solid #ff4d6d;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff4d6d;
+    text-align: center;
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0% { box-shadow: 0 0 10px #ff4d6d; }
+    50% { box-shadow: 0 0 30px #ff4d6d; }
+    100% { box-shadow: 0 0 10px #ff4d6d; }
+}
+
+h1 {
+    font-size: 70px;
+    color: #ff4d6d;
+    margin: 0;
+    text-shadow: 0 0 15px #ff4d6d;
+}
+
+p {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+/* 🌹 ورود */
+.rose {
+    position: absolute;
+    top: -50px;
+    width: 40px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h1>نحبك نادية ❤️</h1>
+    <p>حتى لو الدنيا كلها ضدّي، نختارك دايمًا 💖</p>
+</div>
+
+<!-- 🎵 موسيقى -->
+<audio id="music" autoplay loop>
+    <source src="harvey.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// تشغيل الموسيقى (محاولة تلقائية + عند أي تفاعل)
+window.addEventListener("load", () => {
+    const music = document.getElementById("music");
+    music.play().catch(()=>{});
+});
+
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+});
+
+/* 🌹 ورود متساقطة */
+function createRose() {
+    const rose = document.createElement("img");
+    rose.src = "https://i.imgur.com/4M7IWwP.png"; // وردة
+    rose.className = "rose";
+
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    rose.style.width = (20 + Math.random() * 30) + "px";
+
+    document.body.appendChild(rose);
+
+    setTimeout(() => {
+        rose.remove();
+    }, 10000);
+}
+
+setInterval(createRose, 300);
+</script>
+
+</body>
+</html>
+<audio id="music" autoplay loop>
+    <source src="harvey.mp3" type="audio/mpeg">
+</audio>
